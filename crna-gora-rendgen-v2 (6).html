@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crna Gora — Rendgen ekonomije 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0b;
+  --surface: #111113;
+  --surface2: #18181b;
+  --border: #27272a;
+  --border-light: #3f3f46;
+  --text: #fafafa;
+  --text-dim: #a1a1aa;
+  --text-muted: #71717a;
+  --mne-red: #ef4444;
+  --mne-red-dim: rgba(239,68,68,0.10);
+  --mne-gold: #f59e0b;
+  --green: #22c55e;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --mono: 'Geist Mono', 'SF Mono', monospace;
+  --sans: 'DM Sans', -apple-system, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+nav { position: fixed; top: 0; width: 100%; z-index: 100; backdrop-filter: saturate(180%) blur(20px); background: rgba(10,10,11,0.8); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+.nav-brand span { color: var(--mne-red); }
+.nav-logo { height: 28px; width: 28px; object-fit: contain; }
+.ft-logo { height: 36px; width: 36px; object-fit: contain; }
+.ft-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ft-brand-text { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { font-size: 12px; color: var(--text-muted); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 32px 80px; max-width: 1200px; margin: 0 auto; position: relative; }
+.hero::after { content: ''; position: absolute; top: 10%; right: -10%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(239,68,68,0.06), transparent 70%); pointer-events: none; }
+.hero-tag { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mne-red); margin-bottom: 28px; opacity: 0; animation: fadeIn 0.6s 0.1s forwards; }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px, 7.5vw, 88px); font-weight: 400; line-height: 1.0; letter-spacing: -0.02em; max-width: 900px; opacity: 0; animation: fadeIn 0.8s 0.2s forwards; }
+.hero h1 em { font-style: italic; color: var(--mne-red); }
+.hero-sub { font-size: 18px; font-weight: 300; line-height: 1.7; color: var(--text-dim); max-width: 620px; margin-top: 32px; opacity: 0; animation: fadeIn 0.8s 0.4s forwards; }
+.hero-meta { display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap; opacity: 0; animation: fadeIn 0.8s 0.6s forwards; }
+.hero-meta-item .hm-val { font-family: var(--mono); font-size: 32px; font-weight: 600; letter-spacing: -0.03em; color: var(--mne-red); }
+.hero-meta-item .hm-lab { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+.sec { max-width: 1200px; margin: 0 auto; padding: 120px 32px; }
+.sec-num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+.sec-title { font-family: var(--serif); font-size: clamp(30px, 4.5vw, 52px); font-weight: 400; line-height: 1.1; max-width: 750px; }
+.sec-desc { font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--text-dim); max-width: 600px; margin-top: 16px; }
+.sec-header { margin-bottom: 64px; }
+.divider { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.divider::after { content: ''; display: block; height: 1px; background: var(--border); }
+
+.comment { background: var(--surface); border-left: 3px solid var(--mne-gold); border-radius: 0 16px 16px 0; padding: 28px 32px; margin-top: 40px; position: relative; }
+.comment::before { content: '💬'; position: absolute; top: -14px; left: 16px; font-size: 20px; }
+.comment p { font-family: var(--serif); font-size: 17px; font-style: italic; line-height: 1.75; color: var(--text-dim); }
+.comment .csrc { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 12px; font-style: normal; text-transform: uppercase; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border-radius: 16px; overflow: hidden; }
+.stat-cell { background: var(--surface); padding: 36px 32px; }
+.stat-cell.hl { background: var(--mne-red-dim); }
+.sc-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+.sc-mne { font-family: var(--mono); font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.sc-vs { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+.sc-vs span { font-family: var(--mono); font-weight: 500; }
+.sc-joke { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--mne-gold); margin-top: 10px; line-height: 1.5; }
+
+.comp-row { display: grid; grid-template-columns: 140px 1fr 80px; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.comp-row:last-child { border-bottom: none; }
+.comp-country { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.fd { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.comp-bar-track { height: 32px; background: var(--surface2); border-radius: 6px; overflow: hidden; }
+.comp-bar-fill { height: 100%; border-radius: 6px; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.comp-val { font-family: var(--mono); font-size: 15px; font-weight: 600; text-align: right; }
+.comp-row.is-mne { background: var(--mne-red-dim); margin: 0 -20px; padding: 18px 20px; border-radius: 12px; border-bottom: none; }
+
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-radius: 16px; overflow: hidden; }
+.tl-cell { background: var(--surface); padding: 32px 24px; text-align: center; }
+.tl-year { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 16px; }
+.tl-val { font-family: var(--mono); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.tl-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.tl-joke { font-family: var(--serif); font-size: 11px; font-style: italic; color: var(--mne-gold); margin-top: 8px; line-height: 1.4; }
+
+.verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.verdict-card { background: var(--surface); border-radius: 16px; padding: 36px; border: 1px solid var(--border); transition: border-color 0.3s; }
+.verdict-card:hover { border-color: var(--border-light); }
+.verdict-card h4 { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+.verdict-card ul { list-style: none; }
+.verdict-card li { font-size: 14px; line-height: 1.7; color: var(--text-dim); padding: 8px 0 8px 16px; border-bottom: 1px solid var(--border); position: relative; }
+.verdict-card li:last-child { border-bottom: none; }
+.verdict-card li::before { content: ''; position: absolute; left: 0; top: 14px; width: 5px; height: 5px; border-radius: 50%; }
+.v-red li::before { background: var(--mne-red); }
+.v-green li::before { background: var(--green); }
+
+.legend { display: flex; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+footer { max-width: 1200px; margin: 0 auto; padding: 48px 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer .ft-l { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
+footer .ft-r { font-family: var(--mono); font-size: 10px; color: var(--border-light); text-align: right; line-height: 1.8; }
+
+/* COAT OF ARMS WATERMARK */
+.coa-watermark {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65vmin; height: 75vmin;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+  background: url('coa-mne.png') no-repeat center / contain;
+  filter: grayscale(1) brightness(3);
+}
+.findings { max-width: 1200px; margin: 0 auto; padding: 100px 32px 60px; }
+.findings-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mne-red); margin-bottom: 12px; text-align: center; }
+.findings-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 44px); font-weight: 400; text-align: center; line-height: 1.15; max-width: 600px; margin: 0 auto 56px; }
+.finding {
+  display: grid; grid-template-columns: 80px 1fr; gap: 32px;
+  padding: 40px 0; border-bottom: 1px solid var(--border);
+  align-items: start; position: relative;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.finding.vis { opacity: 1; transform: none; }
+.finding:last-child { border-bottom: none; }
+.finding-rank {
+  font-family: var(--mono); font-size: 64px; font-weight: 700;
+  line-height: 1; letter-spacing: -0.04em;
+  background: linear-gradient(180deg, var(--mne-red), rgba(239,68,68,0.2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.finding-content {}
+.finding-headline {
+  font-family: var(--serif); font-size: 24px; font-weight: 400;
+  line-height: 1.3; margin-bottom: 8px;
+}
+.finding-data {
+  font-family: var(--mono); font-size: 40px; font-weight: 700;
+  letter-spacing: -0.03em; color: var(--mne-red); line-height: 1;
+  margin: 16px 0 8px;
+}
+.finding-context {
+  font-size: 14px; color: var(--text-muted); line-height: 1.6;
+  display: flex; align-items: center; gap: 8px;
+}
+.finding-context .ctx-bar {
+  display: inline-block; height: 3px; border-radius: 2px; background: var(--border-light);
+}
+.finding-comment {
+  font-family: var(--serif); font-size: 15px; font-style: italic;
+  color: var(--mne-gold); margin-top: 12px; line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .finding { grid-template-columns: 48px 1fr; gap: 16px; padding: 28px 0; }
+  .finding-rank { font-size: 40px; }
+  .finding-data { font-size: 28px; }
+  .finding-headline { font-size: 20px; }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.vis { opacity: 1; transform: none; }
+
+@media (max-width: 768px) {
+  .comp-row { grid-template-columns: 90px 1fr 56px; gap: 8px; }
+  .timeline { grid-template-columns: repeat(2, 1fr); }
+  .verdict-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .hero-meta { gap: 20px; }
+  .hero-meta-item .hm-val { font-size: 24px; }
+  .nav-links { display: none; }
+  .sec { padding: 80px 20px; }
+  .hero { padding: 120px 20px 60px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="coa-watermark"></div>
+
+<nav><div class="nav-inner">
+  <div class="nav-brand">Fidelity Consulting</div>
+  <div class="nav-links">
+    <a href="#rast">Rast</a>
+    <a href="#rendgen">Rendgen</a>
+    <a href="#deficit">Deficiti</a>
+    <a href="#dug">Dug</a>
+    <a href="#presuda">Presuda</a>
+  </div>
+</div></nav>
+
+<div class="hero">
+  <div class="hero-tag">World Bank · RER №29 · Proljeće 2026 · Sa komentarima koji nisu u izvještaju</div>
+  <h1>Crna Gora.<br>Zemlja koja živi<br><em>na kredit.</em></h1>
+  <p class="hero-sub">Svjetska banka je objavila novi izvještaj o Zapadnom Balkanu. Mi smo ga pročitali umjesto vas — i dodali ono što su autori bili previše pristojni da kažu. Suvoparne cifre, začinjene gorkom ironijom.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hm-val">63.9%</div><div class="hm-lab">Javni dug / BDP</div></div>
+    <div class="hero-meta-item"><div class="hm-val">–20.5%</div><div class="hm-lab">Tekući račun / BDP</div></div>
+    <div class="hero-meta-item"><div class="hm-val">–4.3%</div><div class="hm-lab">Fiskalni deficit</div></div>
+    <div class="hero-meta-item"><div class="hm-val">2.7%</div><div class="hm-lab">Rast BDP-a</div></div>
+  </div>
+</div>
+
+<!-- ═══ KRITIČNI NALAZI ═══ -->
+<div class="findings">
+  <div class="findings-label">5 nalaza koji bi trebalo da vas zabole</div>
+  <div class="findings-title">Ono što Svjetska banka kaže lijepim riječima — mi ćemo reći direktno.</div>
+
+  <div class="finding" id="f1">
+    <div class="finding-rank">01</div>
+    <div class="finding-content">
+      <div class="finding-headline">Crna Gora troši skoro tri puta više nego što zarađuje u odnosu na region.</div>
+      <div class="finding-data">–20.5% BDP-a</div>
+      <div class="finding-context">Deficit tekućeg računa <span class="ctx-bar" style="width:120px;background:var(--mne-red)"></span> vs. WB6 prosjek –7.3%</div>
+      <div class="finding-comment">Najveći deficit tekućeg računa u čitavom regionu. Trostruko iznad prosjeka. Za kontekst — Albanija ima –0.9%. Devet. Desetinki. Procenta. Mi imamo dvadeset i po. Ali mi smo turistička zemlja, pa nam se može.</div>
+    </div>
+  </div>
+
+  <div class="finding" id="f2">
+    <div class="finding-rank">02</div>
+    <div class="finding-content">
+      <div class="finding-headline">Jedina zemlja Zapadnog Balkana u kojoj javni dug raste.</div>
+      <div class="finding-data">63.9% BDP-a</div>
+      <div class="finding-context">PPG dug ↑ 4.1pp za godinu <span class="ctx-bar" style="width:80px;background:var(--mne-red)"></span> dok svi ostali smanjuju</div>
+      <div class="finding-comment">Pet od šest ekonomija regiona smanjuje javni dug od 2020. Mi smo ta šesta. Jedini koji idu uzbrdo. Vlada to zove „izgradnja likvidnosnog bafera". Narod to zove — „novi kredit za stari kredit". Semantika.</div>
+    </div>
+  </div>
+
+  <div class="finding" id="f3">
+    <div class="finding-rank">03</div>
+    <div class="finding-content">
+      <div class="finding-headline">Smanjili penzijske doprinose, prihodi kolabairali, rashodi nastavili rasti.</div>
+      <div class="finding-data">–28%</div>
+      <div class="finding-context">Pad prihoda od doprinosa u jednoj godini <span class="ctx-bar" style="width:100px;background:var(--mne-gold)"></span></div>
+      <div class="finding-comment">Reforma 2024. smanjila je doprinose za penzije. Prihodi su pali za 28%. Rashodi? Ni za procenat. Rezultat: fiskalni deficit –4.3% BDP-a — najveći u regionu. Kosovo ima –0.7%. Ponavljam: Kosovo. Njihov deficit je šest puta manji od našeg.</div>
+    </div>
+  </div>
+
+  <div class="finding" id="f4">
+    <div class="finding-rank">04</div>
+    <div class="finding-content">
+      <div class="finding-headline">Dugujemo inostranstvu više nego što zaradimo za čitavu godinu.</div>
+      <div class="finding-data">126.3% BDP-a</div>
+      <div class="finding-context">Spoljni dug <span class="ctx-bar" style="width:140px;background:var(--mne-red)"></span> daleko iznad svih u WB6</div>
+      <div class="finding-comment">Spoljni dug od 126% BDP-a. To znači da bismo morali raditi godinu i tri mjeseca bez jela, pića i sna da ga otplatimo. Ali barem imamo najniži prinos na euroobveznice u regionu — što znači da nam tržišta i dalje vjeruju. Ili da ne čitaju ove izvještaje.</div>
+    </div>
+  </div>
+
+  <div class="finding" id="f5">
+    <div class="finding-rank">05</div>
+    <div class="finding-content">
+      <div class="finding-headline">Od „tigra Balkana" do mačke na radijatoru za tri godine.</div>
+      <div class="finding-data">7.7% → 2.7%</div>
+      <div class="finding-context">Rast BDP-a 2022 → 2025 <span class="ctx-bar" style="width:60px;background:var(--mne-gold)"></span> pad ispod WB6 prosjeka</div>
+      <div class="finding-comment">Tri godine nam je trebalo da se spustimo sa 7.7% na 2.7%. Pljevlja stajala 9 mjeseci, izvoz struje kolabirao, industrija u minusu. Ali Vlada prognozira 2.9% za 2026. To je onaj optimizam koji dolazi sa fusnotom „ako se apsolutno ništa ne zakomlikuje".</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<section class="sec" id="rast">
+  <div class="sec-header reveal">
+    <div class="sec-num">01 · Rast BDP-a</div>
+    <div class="sec-title">Od šampiona do „ma dobro je i ovo".</div>
+    <div class="sec-desc">Ekonomija koja je 2022. rasla brže od svih u regionu sada raste sporije od Kosova, Albanije i Sjeverne Makedonije. Ali kako kažu — bitno je učestvovati.</div>
+  </div>
+  <div class="legend reveal">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--mne-red)"></div>Crna Gora</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--text-muted);opacity:0.4"></div>Ostali (da ne bude usamljeno)</div>
+  </div>
+  <div class="reveal" id="gdpBars"></div>
+  <div class="comment reveal">
+    <p>Svjetska banka diplomatski kaže da je „industrijski sektor bio teret rastu". Prevedeno na crnogorski: ugasili smo jedinu ozbiljnu termoelektranu na devet mjeseci, a onda se čudimo što nema struje za izvoz. Pljevlja su van mreže, ali barem imamo čist vazduh. Barem u Pljevljima. Ne, čekaj...</p>
+    <div class="csrc">Komentar na osnovu podataka iz RER №29, str. 11-12</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 PUTANJA -->
+<section class="sec">
+  <div class="sec-header reveal">
+    <div class="sec-num">02 · Putanja pada</div>
+    <div class="sec-title">Kako se od 7.7% stigne do 2.7% za tri godine.</div>
+    <div class="sec-desc">Kratki vodič za ekonomski slalom — sve nizbrdo, ali veoma tehničkim jezikom.</div>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-cell"><div class="tl-year">2022</div><div class="tl-val" style="color:var(--green)">7.7%</div><div class="tl-sub">Lider regiona</div><div class="tl-joke">„Crna Gora tigar Balkana!"</div></div>
+    <div class="tl-cell"><div class="tl-year">2023</div><div class="tl-val" style="color:var(--green)">6.5%</div><div class="tl-sub">Još uvijek #1</div><div class="tl-joke">„Rast je naš životni stil."</div></div>
+    <div class="tl-cell"><div class="tl-year">2024</div><div class="tl-val" style="color:var(--mne-gold)">3.2%</div><div class="tl-sub">Pad na prosjek</div><div class="tl-joke">„Stabilizacija, kažu stručnjaci."</div></div>
+    <div class="tl-cell"><div class="tl-year">2025</div><div class="tl-val" style="color:var(--mne-red)">2.7%</div><div class="tl-sub">Ispod prosjeka</div><div class="tl-joke">„Prilagođavamo se šokovima."</div></div>
+  </div>
+  <div class="comment reveal">
+    <p>Za četiri godine smo prešli put od „tigra Balkana" do „mačke koja spava na radijatoru". Ali ne brinite — prognoza za 2026. je 2.9%, što znači da ćemo umjesto slobodnog pada preći u kontrolisano klizanje. Napredak!</p>
+    <div class="csrc">Tabela O.1, World Bank projekcije</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 RENDGEN -->
+<section class="sec" id="rendgen">
+  <div class="sec-header reveal">
+    <div class="sec-num">03 · Rendgen</div>
+    <div class="sec-title">12 cifara koje ne smijete pokazati turistima.</div>
+    <div class="sec-desc">Crna Gora u poređenju sa regionom — svaki indikator sa komentarom koji Svjetska banka nikad ne bi objavila.</div>
+  </div>
+  <div class="stat-grid reveal">
+    <div class="stat-cell hl">
+      <div class="sc-label">Tekući račun / BDP</div>
+      <div class="sc-mne" style="color:var(--mne-red)">–20.5%</div>
+      <div class="sc-vs">WB6 prosjek: <span>–7.3%</span></div>
+      <div class="sc-joke">Trošimo skoro tri puta više od regiona. Ali kvalitetno trošimo, to nam niko ne može oduzeti.</div>
+    </div>
+    <div class="stat-cell hl">
+      <div class="sc-label">Javni dug / BDP</div>
+      <div class="sc-mne" style="color:var(--mne-red)">63.9%</div>
+      <div class="sc-vs">WB6 prosjek: <span>44.4%</span></div>
+      <div class="sc-joke">Jedina WB6 ekonomija gdje dug raste. Ostali smanjuju, mi „gradimo likvidnosni bafer". Zvuči pametnije.</div>
+    </div>
+    <div class="stat-cell hl">
+      <div class="sc-label">Fiskalni deficit</div>
+      <div class="sc-mne" style="color:var(--mne-red)">–4.3%</div>
+      <div class="sc-vs">WB6 prosjek: <span>–2.6%</span></div>
+      <div class="sc-joke">Kosovo ima –0.7%. Kosovo! Sa svim njihovim problemima, oni su fiskalno disciplinovaniji od nas.</div>
+    </div>
+    <div class="stat-cell hl">
+      <div class="sc-label">Spoljni dug / BDP</div>
+      <div class="sc-mne" style="color:var(--mne-red)">126.3%</div>
+      <div class="sc-vs">Daleko iznad svih u regionu</div>
+      <div class="sc-joke">Dugujemo više nego što zaradimo za čitavu godinu. Ali je barem pogled na more lijep dok otplaćujemo rate.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Inflacija 2025</div>
+      <div class="sc-mne">3.5%</div>
+      <div class="sc-vs">WB6 prosjek: <span>3.7%</span></div>
+      <div class="sc-joke">Konačno — cifra u kojoj smo ispod prosjeka! Slavite dok možete.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Rast BDP-a 2025</div>
+      <div class="sc-mne">2.7%</div>
+      <div class="sc-vs">WB6 prosjek: <span>2.6%</span></div>
+      <div class="sc-joke">Za dlaku iznad prosjeka. Doslovno za dlaku. Onu tanku, sijedu.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Kreditni rast — domaćinstva</div>
+      <div class="sc-mne" style="color:var(--mne-gold)">19.8%</div>
+      <div class="sc-vs">Lider regiona zajedno sa Kosovom</div>
+      <div class="sc-joke">Građani se zadužuju rekordnom brzinom. Bar neko prati primjer Vlade.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Kreditni rast — preduzeća</div>
+      <div class="sc-mne" style="color:var(--mne-gold)">18.9%</div>
+      <div class="sc-vs">Opet lider regiona</div>
+      <div class="sc-joke">Ako se već zadužujemo, onda temeljno. I građani, i firme, i država — totalna posvećenost konceptu.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Minimalna / prosječna zarada</div>
+      <div class="sc-mne">55.2%</div>
+      <div class="sc-vs">Najviši odnos u čitavom WB6</div>
+      <div class="sc-joke">Minimalna je 55% prosječne. Još malo pa će biti ista stvar — komunizam, ali privatnim sredstvima.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">SDI pokriće tekućeg deficita</div>
+      <div class="sc-mne" style="color:var(--mne-red)">~32%</div>
+      <div class="sc-vs">Najniže u regionu (BiH: ~80%)</div>
+      <div class="sc-joke">Strane investicije pokrivaju trećinu. Ostatak finansiramo optimizmom i euroobveznicama.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Euroobveznica 2025</div>
+      <div class="sc-mne">€850M</div>
+      <div class="sc-vs">Najveće izdanje u WB6</div>
+      <div class="sc-joke">Kad se već zadužuješ, što ne bi bio najbolji u tome? Go big or go home. Mi smo izabrali big.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Kontraciklični bafer</div>
+      <div class="sc-mne" style="color:var(--green)">1.0%</div>
+      <div class="sc-vs">Uveden jan. 2026 — jedini u WB6</div>
+      <div class="sc-joke">Nešto pametno smo uradili. Zabilježite datum, desiće se ponovo za otprilike nikad.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 TEKUĆI RAČUN -->
+<section class="sec" id="deficit">
+  <div class="sec-header reveal">
+    <div class="sec-num">04 · Tekući račun</div>
+    <div class="sec-title">Deficit koji bi i Argentinu nagnao na razmišljanje.</div>
+    <div class="sec-desc">–20.5% BDP-a. Trostruko više od regionalnog prosjeka. Ali ne brinite, turisti će to pokriti. Nekad. Možda. U idealnom scenariju.</div>
+  </div>
+  <div class="reveal" id="cadBars"></div>
+  <div class="comment reveal">
+    <p>Kada vidite ove podatke, podsjetite se da Crna Gora uvozi gotovo sve — od jaja do čelika, od auta do energije. Jedino što izvozimo u dovoljnim količinama su kadrovi. I to bez ikakve carinske procedure — samo kupi kartu za Beč i gotovo. Efikasnost koju ne možemo postići ni u jednom drugom sektoru.</p>
+    <div class="csrc">Na osnovu poglavlja o spoljnom sektoru, RER №29</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 DUG -->
+<section class="sec" id="dug">
+  <div class="sec-header reveal">
+    <div class="sec-num">05 · Javni dug</div>
+    <div class="sec-title">Svi smanjuju. Mi povećavamo. Jer — zašto ne?</div>
+    <div class="sec-desc">Regionalni PPG dug pada od 2020. Crna Gora je jedina koja ide uzbrdo. +4.1 procentni poen za godinu dana. „Bafer", kažu iz Vlade.</div>
+  </div>
+  <div class="reveal" id="debtBars"></div>
+  <div class="comment reveal">
+    <p>Vlada kaže da je porast duga „svjesna odluka za izgradnju likvidnosnog bafera uoči dospijeća spoljnog duga". Prevedeno na narodni: zadužili smo se novim kreditom da bismo otplatili stari kredit. Banka to zove refinansiranje. Komšija to zove „uzimanje od Mitra da vratiš Petru". Isto je, samo je PowerPoint prezentacija drugačija.</p>
+    <div class="csrc">RER №29, fiskalna analiza, str. 35-37</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 06 FISKALNA -->
+<section class="sec">
+  <div class="sec-header reveal">
+    <div class="sec-num">06 · Fiskalna politika</div>
+    <div class="sec-title">Smanjili doprinose, pa se čude što nema para.</div>
+    <div class="sec-desc">Prihodi od socijalnih doprinosa pali za 28% poslije reforme 2024. Ali rashodi? Rashodi samo rastu. Jer javna potrošnja nema „off" dugme.</div>
+  </div>
+  <div class="stat-grid reveal" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="stat-cell">
+      <div class="sc-label">Prihodi od doprinosa</div>
+      <div class="sc-mne" style="color:var(--mne-red)">–28%</div>
+      <div class="sc-vs">Pad u jednoj godini</div>
+      <div class="sc-joke">Smanjili smo penzijske doprinose, pa su prihodi pali. Ko je mogao predvidjeti?! (Svi.)</div>
+    </div>
+    <div class="stat-cell hl">
+      <div class="sc-label">Fiskalni deficit</div>
+      <div class="sc-mne" style="color:var(--mne-red)">–4.3%</div>
+      <div class="sc-vs">Najveći u WB6 · ↑ 1pp od 2024.</div>
+      <div class="sc-joke">Kosovo: –0.7%. Albanija: –1.7%. Crna Gora: „Hold my rakija."</div>
+    </div>
+    <div class="stat-cell">
+      <div class="sc-label">Kapitalni rashodi</div>
+      <div class="sc-mne" style="color:var(--green)">↑ 0.4pp</div>
+      <div class="sc-vs">Energetska infrastruktura</div>
+      <div class="sc-joke">Bar ovdje trošimo na nešto korisno. Mala pobjeda u moru poraza.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;background:var(--surface);border-radius:16px;padding:32px;border:1px solid var(--border);" class="reveal">
+    <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;">Paradoks Eurobond prinosa</div>
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
+      <div><span style="font-size:14px;color:var(--text-dim);">MNE</span><span style="font-family:var(--mono);font-size:28px;font-weight:600;margin-left:8px;">4.2–4.6%</span></div>
+      <div style="color:var(--text-muted);font-size:14px;">vs</div>
+      <div><span style="font-size:14px;color:var(--text-dim);">MKD</span><span style="font-family:var(--mono);font-size:18px;font-weight:500;margin-left:8px;color:var(--mne-gold);">5.3%</span></div>
+      <div><span style="font-size:14px;color:var(--text-dim);">SRB</span><span style="font-family:var(--mono);font-size:18px;font-weight:500;margin-left:8px;color:var(--mne-gold);">5.7%</span></div>
+    </div>
+    <div style="font-family:var(--serif);font-size:14px;font-style:italic;color:var(--mne-gold);margin-top:16px;line-height:1.6;">Najzaduženija zemlja regiona ima najniži prinos na obveznice. Tržišta ili znaju nešto što mi ne znamo, ili su isto toliko optimistična kao crnogorska vlada. U oba slučaja — zabrinjavajuće.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 07 PRESUDA -->
+<section class="sec" id="presuda">
+  <div class="sec-header reveal">
+    <div class="sec-num">07 · Presuda</div>
+    <div class="sec-title">Pacijent koji odbija dijagnozu.</div>
+    <div class="sec-desc">Strukturne slabosti nasuprot ohrabrujućim signalima. Spoiler alert: prva kolona je duža.</div>
+  </div>
+  <div class="verdict-grid reveal">
+    <div class="verdict-card v-red">
+      <h4><span style="color:var(--mne-red)">●</span> Ono o čemu ćutimo</h4>
+      <ul>
+        <li>Tekući deficit od 20.5% BDP-a — strukturni, ne ciklični. Ovo nije prehlada, ovo je hronična bolest</li>
+        <li>Spoljni dug 126.3% BDP-a — dugujemo više nego što zaradimo za čitavu godinu</li>
+        <li>PPG dug jedini raste u cijelom WB6 — ostali smanjuju, mi „gradimo bafer"</li>
+        <li>Doprinosi pali 28% poslije reforme, ali niko nije smanjio rashode. Klasika</li>
+        <li>SDI pokrivaju samo trećinu deficita — ostatak ide na kredit. Bukvalno</li>
+        <li>Pljevlja stajala 9 mjeseci — izvoz struje kolabirao, a sa njim i neto izvoz</li>
+        <li>Kontingentne obaveze iz SOE/PPP — tempirana fiskalna bomba</li>
+      </ul>
+    </div>
+    <div class="verdict-card v-green">
+      <h4><span style="color:var(--green)">●</span> Da ne bude sve crno (pun intended)</h4>
+      <ul>
+        <li>Najniži Eurobond prinos u WB6 — tržišta nas (još) vole. Ili ne razumiju</li>
+        <li>Kontraciklični bafer od 1% — jedini u regionu. Makar nešto</li>
+        <li>Kreditni rast lider regiona — i građani i firme aktivno se zadužuju</li>
+        <li>Banke solidno kapitalizovane, NPL na minimumima — jedini sektor koji radi</li>
+        <li>Kapitalne investicije u energetiku rastu — konačno nešto pametno</li>
+        <li>Turizam jedini pouzdan izvor deviza — hvala moru i Bokokotorskom zalivu</li>
+        <li>EU proces — reforma koja se uvijek najavljuje, rijetko dešava, ali postoji kao koncept</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="comment reveal" style="margin-top:40px;">
+    <p>Svjetska banka prognozira rast od 2.9% za 2026, zatim 3.1% za 2027. i 2028. To je onaj optimizam koji dolazi sa fusnotom „pod uslovom da se ne desi ništa loše". S obzirom na to da se u Crnoj Gori uvijek desi nešto loše, prognoza bi mogla biti i optimistička. Ali ko smo mi da sudimo — mi samo čitamo izvještaje i dodajemo emotikone.</p>
+    <div class="csrc">Projekcije iz Tabele O.1, sa dozom zdrave sumnje</div>
+  </div>
+
+  <div class="timeline reveal" style="margin-top:40px; grid-template-columns: repeat(3, 1fr);">
+    <div class="tl-cell"><div class="tl-year">2026f</div><div class="tl-val" style="color:var(--mne-gold)">2.9%</div><div class="tl-sub">Blagi oporavak</div><div class="tl-joke">„Ako ugasimo Pljevlja ponovo, upola manje."</div></div>
+    <div class="tl-cell"><div class="tl-year">2027f</div><div class="tl-val" style="color:var(--green)">3.1%</div><div class="tl-sub">Optimizam™</div><div class="tl-joke">„Pod uslovom da se ništa ne desi. Ikad."</div></div>
+    <div class="tl-cell"><div class="tl-year">2028f</div><div class="tl-val" style="color:var(--green)">3.1%</div><div class="tl-sub">Copy-paste</div><div class="tl-joke">„Ista cifra. Banka reciklira, i mi."</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EPILOG -->
+<section class="sec">
+  <div class="sec-header reveal">
+    <div class="sec-num">Epilog</div>
+    <div class="sec-title">Zaključak koji vam dugujemo.</div>
+  </div>
+  <div class="comment reveal" style="border-left-color:var(--mne-red);">
+    <p>Crna Gora je zemlja koja godinama živi iznad svojih mogućnosti i finansira razliku kombinacijom turizma, dijasporskih doznaka, stranih kredita i nepokolebljivog optimizma. Svjetska banka to naziva „strukturnim disbalansom između investicija i štednje". Komšija to naziva — „e, biće bolje". Dosad nije bilo. Ali sutra je novi dan, a na horizontu su nove euroobveznice.</p>
+    <div class="csrc">Završna misao · Na osnovu World Bank RER №29, Proljeće 2026</div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-l">
+    <div class="ft-brand"><img src="fidelity-logo.png" alt="Fidelity Consulting" class="ft-logo"><div class="ft-brand-text">Fidelity Consulting d.o.o.<br>Podgorica, Crna Gora</div></div>
+    World Bank Group · Western Balkans RER №29, Proljeće 2026<br>
+    Podaci: © 2026 IBRD / The World Bank<br>
+    Komentari: ironija autora, ne Svjetske banke. Oni su pristojniji.
+  </div>
+  <div class="ft-r">
+    Cut-off projekcija: 25. mart 2026<br>
+    WB6: ALB · BiH · KOS · MNE · MKD · SRB<br>
+    Nijedan ekonomista nije povrijeđen tokom izrade ovog sajta.
+  </div>
+</footer>
+
+<script>
+const gdpData=[{code:'ALB',val:3.9,color:'var(--text-muted)'},{code:'KOS',val:3.6,color:'var(--text-muted)'},{code:'MKD',val:3.5,color:'var(--text-muted)'},{code:'MNE',val:2.7,color:'var(--mne-red)',isMNE:true},{code:'BiH',val:2.1,color:'var(--text-muted)'},{code:'SRB',val:2.0,color:'var(--text-muted)'}].sort((a,b)=>b.val-a.val);
+const cadData=[{code:'MNE',val:20.5,color:'var(--mne-red)',isMNE:true},{code:'KOS',val:9.5,color:'var(--text-muted)'},{code:'SRB',val:5.8,color:'var(--text-muted)'},{code:'BiH',val:5.3,color:'var(--text-muted)'},{code:'MKD',val:4.3,color:'var(--text-muted)'},{code:'ALB',val:0.9,color:'var(--text-muted)'}];
+const debtData=[{code:'MNE',val:63.9,color:'var(--mne-red)',isMNE:true},{code:'MKD',val:59.3,color:'var(--text-muted)'},{code:'ALB',val:52.3,color:'var(--text-muted)'},{code:'SRB',val:42.4,color:'var(--text-muted)'},{code:'BiH',val:30.4,color:'var(--text-muted)'},{code:'KOS',val:21.2,color:'var(--text-muted)'}];
+
+function buildBars(id,data,max,unit){const el=document.getElementById(id);data.forEach(d=>{const pct=(d.val/max)*100;const row=document.createElement('div');row.className='comp-row'+(d.isMNE?' is-mne':'');row.innerHTML=`<div class="comp-country"><span class="fd" style="background:${d.color}"></span>${d.code}</div><div class="comp-bar-track"><div class="comp-bar-fill" style="width:0%;background:${d.color};opacity:${d.isMNE?1:0.25}" data-w="${pct}"></div></div><div class="comp-val" style="color:${d.color}">${d.val}${unit}</div>`;el.appendChild(row);});}
+buildBars('gdpBars',gdpData,5,'%');
+buildBars('cadBars',cadData,24,'%');
+buildBars('debtBars',debtData,75,'%');
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');e.target.querySelectorAll('.comp-bar-fill').forEach(b=>{setTimeout(()=>b.style.width=b.dataset.w+'%',200);});}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Findings staggered reveal
+const fObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.2,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.finding').forEach((el,i)=>{el.style.transitionDelay=(i*0.15)+'s';fObs.observe(el);});
+
+const numObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.c){e.target.dataset.c='1';const raw=e.target.textContent;const m=raw.match(/([-–]?[\d.]+)/);if(!m)return;const t=parseFloat(m[1]),pre=raw.slice(0,raw.indexOf(m[1])),suf=raw.slice(raw.indexOf(m[1])+m[1].length),dec=m[1].includes('.'),dur=900,t0=performance.now();(function f(n){const p=Math.min((n-t0)/dur,1),v=t*(1-Math.pow(1-p,3));e.target.textContent=pre+v.toFixed(dec?1:0)+suf;if(p<1)requestAnimationFrame(f);else e.target.textContent=raw;})(t0);}});},{threshold:0.5});
+document.querySelectorAll('.hm-val,.tl-val,.sc-mne').forEach(c=>numObs.observe(c));
+</script>
+</body>
+</html>
